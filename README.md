@@ -22,6 +22,7 @@ Center permission set.
 - `scripts/` - ML-DSA key and certificate chain generation, plus the key
   format conversion `aws_signing_helper` needs (seed plus expanded).
 - `aws-config.example` - the `credential_process` profile shape.
+- `GOTCHAS.md` - setup and design gotchas from the PoC.
 
 ## Setup order
 
