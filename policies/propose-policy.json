@@ -76,8 +76,7 @@
         "organizations:*",
         "account:*",
         "rolesanywhere:*",
-        "sso:*",
-        "sso-admin:*"
+        "sso:*"
       ],
       "Resource": "*"
     },
