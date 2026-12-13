@@ -88,6 +88,25 @@
         "bedrock-mantle:CallWithBearerToken"
       ],
       "Resource": "*"
+    },
+    {
+      "Sid": "NeverReadCredentialVaults",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock-agentcore:GetTokenVault",
+        "bedrock-agentcore:ListTokenVaults",
+        "bedrock-agentcore:GetApiKeyCredentialProvider",
+        "bedrock-agentcore:ListApiKeyCredentialProviders",
+        "bedrock-agentcore:GetOauth2CredentialProvider",
+        "bedrock-agentcore:ListOauth2CredentialProviders",
+        "bedrock-agentcore:GetPaymentCredentialProvider",
+        "bedrock-agentcore:ListPaymentCredentialProviders",
+        "aws-external-anthropic:GetKey",
+        "aws-external-anthropic:GetVault",
+        "aws-external-anthropic:ListKeys",
+        "aws-external-anthropic:ListVaults"
+      ],
+      "Resource": "*"
     }
   ]
 }
