@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "rolesanywhere.amazonaws.com"
+      },
+      "Action": [
+        "sts:AssumeRole",
+        "sts:TagSession",
+        "sts:SetSourceIdentity"
+      ],
+      "Condition": {
+        "ArnEquals": {
+          "aws:SourceArn": "arn:aws:rolesanywhere:ap-southeast-1:123456789012:trust-anchor/<trust-anchor-id>"
+        },
+        "StringEquals": {
+          "aws:PrincipalTag/x509SAN/URI": "spiffe://example.com/muse"
+        }
+      }
+    }
+  ]
+}

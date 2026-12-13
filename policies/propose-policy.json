@@ -1,0 +1,94 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProposeChangeSetsOnMuseStacks",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:CreateChangeSet"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-southeast-1:123456789012:stack/muse-*/*"
+      ],
+      "Condition": {
+        "Null": {
+          "cloudformation:ResourceTypes": "false",
+          "cloudformation:ImportResourceTypes": "true",
+          "cloudformation:RoleArn": "true"
+        },
+        "BoolIfExists": {
+          "cloudformation:DisableValidation": "false"
+        },
+        "ForAllValues:StringEquals": {
+          "cloudformation:ResourceTypes": [
+            "AWS::SQS::Queue",
+            "AWS::SNS::Topic",
+            "AWS::DynamoDB::Table",
+            "AWS::Logs::LogGroup",
+            "AWS::CloudWatch::Alarm"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadChangeSetsOnMuseStacks",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DescribeChangeSet",
+        "cloudformation:ListChangeSets",
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackResources",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:GetTemplate"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-southeast-1:123456789012:stack/muse-*/*",
+        "arn:aws:cloudformation:ap-southeast-1:123456789012:changeSet/muse-*/*"
+      ]
+    },
+    {
+      "Sid": "TemplateBodyReads",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:GetTemplateSummary",
+        "cloudformation:ValidateTemplate",
+        "cloudformation:EstimateTemplateCost"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverExecuteOrMutateStacks",
+      "Effect": "Deny",
+      "Action": [
+        "cloudformation:ExecuteChangeSet",
+        "cloudformation:CreateStack",
+        "cloudformation:UpdateStack",
+        "cloudformation:DeleteStack",
+        "cloudformation:DeleteChangeSet"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverTouchIdentityOrAccount",
+      "Effect": "Deny",
+      "Action": [
+        "iam:*",
+        "organizations:*",
+        "account:*",
+        "rolesanywhere:*",
+        "sso:*",
+        "sso-admin:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "NeverCallModels",
+      "Effect": "Deny",
+      "Action": [
+        "aws-external-anthropic:CallWithBearerToken",
+        "bedrock-mantle:CallWithBearerToken"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

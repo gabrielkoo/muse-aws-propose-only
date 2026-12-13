@@ -1,0 +1,72 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ExecuteMuseChangeSets",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:ExecuteChangeSet",
+        "cloudformation:DeleteChangeSet",
+        "cloudformation:DescribeChangeSet",
+        "cloudformation:ListChangeSets",
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackResources",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:GetTemplate",
+        "cloudformation:GetTemplateSummary",
+        "cloudformation:DeleteStack"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:ap-southeast-1:123456789012:stack/muse-*/*",
+        "arn:aws:cloudformation:ap-southeast-1:123456789012:changeSet/muse-*/*"
+      ]
+    },
+    {
+      "Sid": "ConsoleStackListing",
+      "Effect": "Allow",
+      "Action": ["cloudformation:ListStacks", "cloudformation:DescribeStacks"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowlistedServicesMuseNamedOnly",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:CreateQueue", "sqs:DeleteQueue", "sqs:SetQueueAttributes",
+        "sqs:TagQueue", "sqs:UntagQueue", "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl", "sqs:ListQueueTags",
+        "sns:CreateTopic", "sns:DeleteTopic", "sns:SetTopicAttributes",
+        "sns:TagResource", "sns:UntagResource", "sns:GetTopicAttributes",
+        "sns:ListTagsForResource",
+        "dynamodb:CreateTable", "dynamodb:DeleteTable", "dynamodb:UpdateTable",
+        "dynamodb:DescribeTable", "dynamodb:TagResource",
+        "dynamodb:UntagResource", "dynamodb:ListTagsOfResource",
+        "logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:PutRetentionPolicy",
+        "logs:TagLogGroup", "logs:UntagLogGroup", "logs:DescribeLogGroups",
+        "logs:ListTagsForResource",
+        "cloudwatch:PutMetricAlarm", "cloudwatch:DeleteAlarms",
+        "cloudwatch:DescribeAlarms", "cloudwatch:TagResource",
+        "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:sqs:ap-southeast-1:123456789012:muse-*",
+        "arn:aws:sns:ap-southeast-1:123456789012:muse-*",
+        "arn:aws:dynamodb:ap-southeast-1:123456789012:table/muse-*",
+        "arn:aws:logs:ap-southeast-1:123456789012:log-group:muse-*",
+        "arn:aws:logs:ap-southeast-1:123456789012:log-group:muse-*:*",
+        "arn:aws:cloudwatch:ap-southeast-1:123456789012:alarm:muse-*"
+      ]
+    },
+    {
+      "Sid": "NeverIdentityOrDirectStackMutation",
+      "Effect": "Deny",
+      "Action": [
+        "iam:*", "organizations:*", "account:*", "rolesanywhere:*",
+        "sso:*", "sso-admin:*",
+        "cloudformation:CreateStack", "cloudformation:UpdateStack",
+        "dynamodb:PutResourcePolicy", "dynamodb:ImportTable",
+        "s3:*"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

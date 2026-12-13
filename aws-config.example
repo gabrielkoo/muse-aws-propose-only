@@ -1,0 +1,3 @@
+[profile muse-propose]
+region = ap-southeast-1
+credential_process = /path/to/aws_signing_helper credential-process --certificate /home/agent/.aws/muse-leaf-cert.pem --private-key /home/agent/.aws/muse-leaf-key.pem --trust-anchor-arn <trust-anchor-arn> --profile-arn <profile-arn> --role-arn arn:aws:iam::123456789012:role/MuseProposePoc

@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Muse propose-only PoC stack - one SQS queue, proposed by Muse, executed by Gabriel
+Resources:
+  HelloQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: muse-poc-hello
+      MessageRetentionPeriod: 86400
+      Tags:
+        - Key: ProposedBy
+          Value: Muse
+        - Key: Purpose
+          Value: RolesAnywherePoC
+Outputs:
+  QueueUrl:
+    Value: !Ref HelloQueue
+  QueueArn:
+    Value: !GetAtt HelloQueue.Arn
